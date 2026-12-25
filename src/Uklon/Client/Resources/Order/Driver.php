@@ -16,7 +16,7 @@ class Driver extends DTO
 
     protected int $marks_count;
 
-    protected DisabilityType $disabilityType;
+    protected DisabilityType $disability_type;
 
     protected string $image_url;
 
@@ -40,7 +40,7 @@ class Driver extends DTO
 
     public function getDisabilityType(): DisabilityType
     {
-        return $this->disabilityType;
+        return $this->disability_type;
     }
 
     public function getImageUrl(): string
