@@ -70,6 +70,8 @@ class DocumentedOrdersTest extends TestCase
             ['none', DisabilityType::NONE],
             ['deaf', DisabilityType::DEAF],
             ['hard_hearing', DisabilityType::HARD_HEARING],
+            ['speech_impairments', DisabilityType::SPEECH_IMPAIRMENTS],
+            ['movement_disorders', DisabilityType::MOVEMENT_DISORDERS],
         ];
     }
 
