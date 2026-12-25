@@ -1,0 +1,176 @@
+{
+    "items": [
+        {
+            "event_id": "a7a26ff2-e851-45b6-9634-d595f45458b7",
+            "occurred_at": 0,
+            "order": {
+                "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+                "status": "waiting_for_processing",
+                "product": "string",
+                "times": {
+                    "creation": 0,
+                    "acceptance": 0,
+                    "arrival": 0,
+                    "estimated_arrival": 0,
+                    "cancel_at": 0
+                },
+                "sender": {
+                    "name": "string",
+                    "phone": "+380931111111",
+                    "door": {
+                        "entrance": "string",
+                        "floor": "string",
+                        "apartment": "string"
+                    }
+                },
+                "receivers": [
+                    {
+                        "age_verification": true,
+                        "buyout": {
+                            "cost": 0
+                        },
+                        "extra_parameters": {
+                            "comment": "string",
+                            "external_tracking_number": "string",
+                            "external_pickup_code": "string",
+                            "external_confirmation_code": "1234"
+                        },
+                        "appraised_details": {
+                            "cost": 0
+                        },
+                        "postpayment": {
+                            "amount": 0,
+                            "merchant_id": "string",
+                            "payment_url": "string",
+                            "state": "initialized"
+                        },
+                        "payment": {
+                            "method": "cash",
+                            "amount": 0,
+                            "pays_for": [
+                                "parcel_delivery"
+                            ]
+                        },
+                        "parcel_id": "5e633199-3047-47b2-b9c5-17b3d47d3232",
+                        "name": "string",
+                        "phone": "+380931111111",
+                        "door": {
+                            "entrance": "string",
+                            "floor": "string",
+                            "apartment": "string"
+                        }
+                    }
+                ],
+                "return_receiver": {
+                    "buyout": {
+                        "cost": 0
+                    },
+                    "comment": "string",
+                    "payment": {
+                        "method": "cash",
+                        "amount": 0,
+                        "pays_for": [
+                            "parcel_delivery"
+                        ]
+                    },
+                    "name": "string",
+                    "phone": "+380931111111",
+                    "door": {
+                        "entrance": "string",
+                        "floor": "string",
+                        "apartment": "string"
+                    }
+                },
+                "creator": {
+                    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+                    "name": "string",
+                    "phone": "+380931111111"
+                },
+                "driver": {
+                    "rating": 5,
+                    "marks_count": 0,
+                    "disability_type": "none",
+                    "image_url": "string",
+                    "registered_at": 0,
+                    "completed_orders": 0,
+                    "name": "string",
+                    "phone": "+380931111111"
+                },
+                "vehicle": {
+                    "license_plate": "string",
+                    "brand": "string",
+                    "model": "string",
+                    "color": "string"
+                },
+                "route": {
+                    "city": 1,
+                    "distance": {
+                        "cityMeters": 0,
+                        "suburbanMeters": 0
+                    },
+                    "points": {
+                        "pickup": {
+                            "latitude": 0,
+                            "longitude": 0,
+                            "address": "string"
+                        },
+                        "dropoffs": [
+                            {
+                                "latitude": 0,
+                                "longitude": 0,
+                                "address": "string",
+                                "status": "delivering",
+                                "id": 0,
+                                "parcel_id": "5e633199-3047-47b2-b9c5-17b3d47d3232"
+                            }
+                        ],
+                        "return": {
+                            "latitude": 0,
+                            "longitude": 0,
+                            "address": "string",
+                            "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+                            "status": "unspecified"
+                        }
+                    }
+                },
+                "cost": {
+                    "currency": "string",
+                    "total": 0,
+                    "minimum": 0,
+                    "maximum": 0,
+                    "route": 0,
+                    "return": 0,
+                    "buyout": {
+                        "cost": 0
+                    },
+                    "idle": {
+                        "amount": 0,
+                        "minutes": 0
+                    }
+                },
+                "cancellation": {
+                    "reason": "unspecified"
+                },
+                "comment": "string",
+                "suspended": true,
+                "deferred": true,
+                "extra_services": {},
+                "idle": {
+                    "state": "none",
+                    "free": {
+                        "ends_at": 0,
+                        "completed_seconds": 0
+                    },
+                    "paid": {
+                        "started_at": 0,
+                        "completed_seconds": 0
+                    }
+                },
+                "bundling": {
+                    "state": "pending"
+                },
+                "novapost": {}
+            }
+        }
+    ]
+}
