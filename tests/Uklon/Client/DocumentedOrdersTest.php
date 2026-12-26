@@ -75,6 +75,45 @@ class DocumentedOrdersTest extends TestCase
         ];
     }
 
+    public function testReadDriverWithoutDisabilityTypeExpectsNullAndTheRestOfTheDriver(): void
+    {
+        $data = $this->readExample('order');
+        unset($data['driver']['disability_type']);
+
+        $this->assertDriverWithoutDisabilityType($data);
+    }
+
+    #[DataProvider('unreadableDisabilityTypesProvider')]
+    public function testReadDriverWithUnreadableDisabilityTypeExpectsNullAndTheRestOfTheDriver(mixed $value): void
+    {
+        $data = $this->readExample('order');
+        $data['driver']['disability_type'] = $value;
+
+        $this->assertDriverWithoutDisabilityType($data);
+    }
+
+    public static function unreadableDisabilityTypesProvider(): array
+    {
+        return [
+            'null' => [null],
+            'empty' => [''],
+            'unknown' => ['a_new_type'],
+            'not a string' => [1],
+        ];
+    }
+
+    public function testReadOrderWebhookWithUnknownDisabilityTypeExpectsDriver(): void
+    {
+        $data = $this->readExample('order-webhook');
+        $data['items'][0]['order']['driver']['disability_type'] = 'a_new_type';
+
+        /** @var WebhookOrder $item */
+        $item = OrderUpdatesWebhookDTO::fromArray($data)->getItems()->first();
+
+        $this->assertNull($item->getOrder()->getDriver()?->getDisabilityType());
+        $this->assertEquals('+380931111111', $item->getOrder()->getDriver()?->getPhone());
+    }
+
     public function testReadOrderWithoutDriverExpectsNull(): void
     {
         $data = $this->readExample('order');
@@ -94,6 +133,19 @@ class DocumentedOrdersTest extends TestCase
         $this->assertNull($receiver->getPostpayment()?->getAmount());
         $this->assertNull($receiver->getPostpayment()?->getPaymentUrl());
         $this->assertEquals('initialized', $receiver->getPostpayment()?->getState());
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function assertDriverWithoutDisabilityType(array $data): void
+    {
+        $driver = OrderInfoResponseDTO::fromArray($data)->getDriver();
+
+        $this->assertNotNull($driver);
+        $this->assertNull($driver->getDisabilityType());
+        $this->assertNull($driver->toArray()['disability_type']);
+        $this->assertEquals('+380931111111', $driver->getPhone());
     }
 
     private function assertDocumentedOrder(OrderInfoResponseDTO $order): void
