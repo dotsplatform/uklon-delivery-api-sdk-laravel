@@ -102,6 +102,16 @@ class DocumentedOrdersTest extends TestCase
         ];
     }
 
+    public function testReadDriverWithDisabilityTypeObjectExpectsTheSameType(): void
+    {
+        $data = $this->readExample('order');
+        $data['driver']['disability_type'] = DisabilityType::DEAF;
+
+        $driver = OrderInfoResponseDTO::fromArray($data)->getDriver();
+
+        $this->assertEquals(DisabilityType::DEAF, $driver?->getDisabilityType());
+    }
+
     public function testReadOrderWebhookWithUnknownDisabilityTypeExpectsDriver(): void
     {
         $data = $this->readExample('order-webhook');

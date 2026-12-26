@@ -40,6 +40,10 @@ class Driver extends DTO
 
     private static function resolveDisabilityType(mixed $disabilityType): ?string
     {
+        if ($disabilityType instanceof DisabilityType) {
+            return $disabilityType->value;
+        }
+
         if (! is_string($disabilityType)) {
             return null;
         }
