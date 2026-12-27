@@ -16,7 +16,7 @@ class Driver extends DTO
 
     protected int $marks_count;
 
-    protected DisabilityType $disability_type;
+    protected ?DisabilityType $disability_type = null;
 
     protected string $image_url;
 
@@ -28,6 +28,29 @@ class Driver extends DTO
 
     protected string $phone;
 
+    /**
+     * An unknown disability type is read as null: it must not stop the whole order from being read.
+     */
+    public static function fromArray(array $data): static
+    {
+        $data['disability_type'] = self::resolveDisabilityType($data['disability_type'] ?? null);
+
+        return parent::fromArray($data);
+    }
+
+    private static function resolveDisabilityType(mixed $disabilityType): ?string
+    {
+        if ($disabilityType instanceof DisabilityType) {
+            return $disabilityType->value;
+        }
+
+        if (! is_string($disabilityType)) {
+            return null;
+        }
+
+        return DisabilityType::tryFrom($disabilityType)?->value;
+    }
+
     public function getRating(): float
     {
         return $this->rating;
@@ -38,7 +61,7 @@ class Driver extends DTO
         return $this->marks_count;
     }
 
-    public function getDisabilityType(): DisabilityType
+    public function getDisabilityType(): ?DisabilityType
     {
         return $this->disability_type;
     }
